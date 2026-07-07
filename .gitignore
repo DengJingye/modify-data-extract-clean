@@ -1,0 +1,28 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Data and generated results
+*.bam
+*.bai
+*.ccf5
+*.fastq
+*.fq
+*.fasta
+*.fa
+results/
+output/
+demo_output/
+extract_task.log
+
+# Local configuration
+.env
+*.local

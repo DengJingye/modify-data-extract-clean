@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modify-data-extract"
+version = "0.1.0"
+description = "Extract anchor-delimited randomer/modification regions with aligned CCF5 signal and movetable slices."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Omics Pipeline" }]
+dependencies = [
+  "numpy>=1.20",
+  "pysam>=0.19",
+  "tqdm>=4.60",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+
+[project.scripts]
+extract-randomer-region = "modify_data_extract.cli:main"
+summarize-extract-task = "modify_data_extract.summary:main"
+validate-insert-c-ml = "modify_data_extract.validate:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["modify_data_extract*"]
