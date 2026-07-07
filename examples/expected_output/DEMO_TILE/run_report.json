@@ -1,0 +1,40 @@
+{
+  "stem": "DEMO_TILE",
+  "seq_bam": "examples/mock_data/out_root/5mC/bam/DEMO_TILE.bam",
+  "movetable_bam": "examples/mock_data/out_root/MOVETABLE/DEMO_TILE.bam",
+  "ccf5": "examples/mock_data/signal/DEMO_TILE.ccf5",
+  "signal_decode": "K*scale*(uint16(signal)+offset)+B",
+  "config": {
+    "out_root": "examples/mock_data/out_root",
+    "signal_dir": "examples/mock_data/signal",
+    "pyccf5_path": "examples/mock_data/pyccf5",
+    "seq_bam": null,
+    "movetable_bam": null,
+    "ccf5": null,
+    "max_reads": 0,
+    "max_matches": 0,
+    "a_max_mismatch": 3,
+    "b_max_mismatch": 5,
+    "min_insert_len": 29,
+    "max_insert_len": 0,
+    "left_randomer_len": 14,
+    "right_randomer_len": 14,
+    "modified_region": "CG",
+    "signal_samples_per_move": 0
+  },
+  "reads_checked": 3,
+  "matched_reads": 2,
+  "written_ok": 2,
+  "summary": "examples/expected_output/DEMO_TILE/matched_reads.tsv",
+  "manifest": "examples/expected_output/DEMO_TILE/slice_manifest.tsv",
+  "fasta": "examples/expected_output/DEMO_TILE/insert_sequences.fasta",
+  "jsonl": "examples/expected_output/DEMO_TILE/records.jsonl",
+  "jsonl_fields": [
+    "read_id",
+    "sequence",
+    "signal",
+    "movetable"
+  ],
+  "sequence_span": "insert_only_14nt_randomer_plus_modified_plus_14nt_randomer",
+  "signal_in_jsonl": "decoded_physical_not_raw_storage"
+}

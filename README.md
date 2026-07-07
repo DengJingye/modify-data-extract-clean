@@ -20,6 +20,22 @@ Fixed anchors are used for locating the insert only. They are not written into `
 - Writes clean JSONL, FASTA, TSV and JSON reports for downstream analysis.
 - Provides batch extraction, batch QC summary and MM/ML target-C validation commands.
 
+## What This Tool Does
+
+`modify-data-extract` is designed for Nanopore single-molecule sequencing workflows where the sequence between two fixed anchors must be paired with the corresponding movement table and raw-signal slice. A typical extracted insert is:
+
+```text
+left randomer + modified motif + right randomer
+```
+
+For the original 5mC-CG use case, this is usually:
+
+```text
+14 nt randomer + CG + 14 nt randomer
+```
+
+The fixed anchors are used only to locate the insert. They are not written into the main JSONL output. This keeps downstream training or QC inputs focused on the target region rather than the constant flanking sequence.
+
 ## Repository Layout
 
 ```text
@@ -39,6 +55,9 @@ docs/
   software_user_manual.md
   assets/
 examples/
+  create_mock_data.py
+  mock_data/          tiny synthetic BAM/pseudo-CCF5 dataset
+  expected_output/    reproducible output from the bundled example
   README.md
 ```
 
@@ -60,6 +79,86 @@ python3 -m pip install -e ".[plot]"
 ```
 
 The CCF5 reader is provided externally. Point `--pyccf5-path` to the local directory that makes `pyccf5` importable.
+
+## Run the Bundled Example
+
+The repository includes a tiny synthetic dataset under `examples/mock_data`. It contains artificial reads only and is intended for smoke tests, documentation screenshots and output-format inspection. The pseudo-CCF5 file is read by the bundled mock `pyccf5` module, so no real CCF5 installation is required for this example.
+
+Install the package in editable mode:
+
+```bash
+python3 -m pip install -e ".[plot]"
+```
+
+Regenerate the synthetic inputs if needed:
+
+```bash
+python3 examples/create_mock_data.py
+```
+
+Run extraction on the demo tile:
+
+```bash
+extract-randomer-region \
+  --stem DEMO_TILE \
+  --out-root examples/mock_data/out_root \
+  --signal-dir examples/mock_data/signal \
+  --pyccf5-path examples/mock_data/pyccf5 \
+  --out-dir demo_output/DEMO_TILE \
+  --max-reads 0 \
+  --max-matches 0 \
+  --modified-region CG
+```
+
+Expected summary:
+
+```text
+reads_checked: 3
+matched_reads: 2
+written_ok: 2
+```
+
+The same result is committed under `examples/expected_output/DEMO_TILE` for quick inspection.
+
+Validate the target C against the synthetic `MM`/`ML` tags:
+
+```bash
+validate-insert-c-ml \
+  --bam examples/mock_data/out_root/5mC/bam/DEMO_TILE.bam \
+  --matched-tsv demo_output/DEMO_TILE/matched_reads.tsv \
+  --out-dir demo_output/DEMO_TILE/ml_validation \
+  --target-offset-in-insert 14 \
+  --ml-threshold 200
+```
+
+Expected validation summary:
+
+```text
+total_matched_rows_used: 2
+bam_records_found_for_rows: 2
+called_with_ml: 2
+high_ml_count: 1
+status_counter: {"ok": 2}
+```
+
+Run the batch entry point and QC summary on the same demo dataset:
+
+```bash
+extract-randomer-region \
+  --all-stems \
+  --out-root examples/mock_data/out_root \
+  --signal-dir examples/mock_data/signal \
+  --pyccf5-path examples/mock_data/pyccf5 \
+  --out-dir demo_output/batch \
+  --max-reads 0 \
+  --max-matches 0 \
+  --modified-region CG \
+  --no-progress
+
+summarize-extract-task \
+  --input demo_output/batch/batch_run_report.json \
+  --out-dir demo_output/batch_qc
+```
 
 ## Input Convention
 
@@ -142,6 +241,22 @@ Batch mode additionally writes:
 
 - `batch_run_report.json`: all processed stems and skipped stems.
 
+## Result Interpretation
+
+For a successful extraction, `run_report.json` should show nonzero `matched_reads` and `written_ok`. If `matched_reads` is nonzero but `written_ok` is lower, inspect `matched_reads.tsv` for statuses such as `missing_movetable` or `error:*`, which usually indicate read-ID mismatch, missing CCF5 records or invalid movement tags.
+
+The most useful columns in `matched_reads.tsv` are:
+
+- `orientation`: whether the read was matched in forward or reverse-complement layout.
+- `score`: total anchor mismatch count; lower values indicate a cleaner anchor match.
+- `region_start` and `region_end`: insert coordinates on the read.
+- `left_randomer`, `modified_region`, `right_randomer`: parsed insert components.
+- `move_start` and `move_end`: movetable slice boundaries.
+- `signal_start` and `signal_end`: decoded signal slice boundaries.
+- `status`: `ok` means the sequence, movetable and signal slice were all written.
+
+For the 5mC-CG use case, the validation command checks whether the target C at `target-offset-in-insert 14` appears in the BAM `MM`/`ML` tags. High `called_with_ml` and mostly `ok` statuses indicate that the extracted insert coordinate agrees with upstream modification annotation.
+
 ## QC Summary
 
 After a batch run:
@@ -197,4 +312,4 @@ The manual includes software overview, installation, command-line operation, inp
 
 ## Notes for Public Release
 
-This repository intentionally excludes raw sequencing data, BAM/CCF5 files, generated results, local environments and internal paths. Keep example commands generic when publishing.
+This repository intentionally excludes real raw sequencing data, production BAM/CCF5 files, local environments and internal paths. The only committed BAM/CCF5-like files are tiny synthetic examples under `examples/mock_data`.

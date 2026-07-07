@@ -1,0 +1,26 @@
+{
+  "bam": "examples/mock_data/out_root/5mC/bam/DEMO_TILE.bam",
+  "matched_tsv": "examples/expected_output/DEMO_TILE/matched_reads.tsv",
+  "total_matched_rows_used": 2,
+  "bam_records_found_for_rows": 2,
+  "target_offset_in_insert": 14,
+  "region_span_arg": "auto",
+  "target_base_expected": "C",
+  "ml_threshold": 200,
+  "called_with_ml": 2,
+  "not_called_or_missing": 0,
+  "high_ml_count": 1,
+  "high_ml_fraction_among_called": 0.5,
+  "high_ml_fraction_among_total": 0.5,
+  "ml_min": 185,
+  "ml_max": 240,
+  "ml_mean": 212.5,
+  "ml_median": 212.5,
+  "status_counter": {
+    "ok": 2
+  },
+  "region_span_counter": {
+    "insert": 2
+  },
+  "mm_ml_note": "MM C+m deltas advance by C-base ordinal; ML scores follow the listed C+m calls."
+}

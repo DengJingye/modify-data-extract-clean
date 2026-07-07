@@ -1,0 +1,16 @@
+{
+  "stems_ok_from_log": 1,
+  "stems_requested": 1,
+  "stems_skipped": 0,
+  "n_sequence_bam": 1,
+  "total_reads_all_bams": 3,
+  "total_extracted_written_ok": 2,
+  "overall_extract_fraction": 0.66666667,
+  "per_bam_match_fraction_mean": 0.666667,
+  "per_bam_match_fraction_median": 0.666667,
+  "per_bam_match_fraction_min": 0.666667,
+  "per_bam_match_fraction_max": 0.666667,
+  "read_count_min": 3,
+  "read_count_max": 3,
+  "note": "written_ok_jsonl counts reads passing anchor/insert filters and having aligned movetable+CCF5 slices."
+}

@@ -1,0 +1,3 @@
+read_id	ccf5_read_id	orientation	score	region_start	region_end	region_len	left_anchor_mismatches	right_anchor_mismatches	insert_len	left_randomer	modified_region	right_randomer	mv_tag_first_value	mv_len	move_start	move_end	movetable_segment_len	samples_per_move	signal_len	signal_start	signal_end	signal_segment_len	status
+read-demo-001	read-demo-001	fwd	0	24	54	30	0	0	30	ACGTACGTACGTAA	CG	TTGCAAGTCGTAAC	5	93	24	54	30	5	465	120	270	150	ok
+read-demo-002	read-demo-002	fwd	0	24	54	30	0	0	30	TGCATGCATGCATG	CG	AACCGGTTAACCGG	5	93	24	54	30	5	465	120	270	150	ok

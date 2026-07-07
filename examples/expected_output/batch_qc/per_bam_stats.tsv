@@ -1,0 +1,2 @@
+stem	bam_basename	reads_in_seq_bam	matched_anchor_insert	written_ok_jsonl	match_fraction	seq_bam
+DEMO_TILE	DEMO_TILE.bam	3	2	2	0.666667	examples/mock_data/out_root/5mC/bam/DEMO_TILE.bam

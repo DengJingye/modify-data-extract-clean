@@ -23,6 +23,15 @@ output/
 demo_output/
 extract_task.log
 
+# Keep the tiny synthetic example dataset and expected outputs.
+!examples/mock_data/**/*.bam
+!examples/mock_data/**/*.ccf5
+!examples/expected_output/**/*.fasta
+!examples/expected_output/**/*.json
+!examples/expected_output/**/*.jsonl
+!examples/expected_output/**/*.tsv
+!examples/expected_output/**/*.png
+
 # Local configuration
 .env
 *.local
